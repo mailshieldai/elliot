@@ -1,0 +1,26 @@
+{
+  "title": "Eliot - Error Tracking",
+  "uid": "elliot-errors",
+  "tags": ["elliot", "errors"],
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Errors by Type (rate)",
+      "gridPos": {"h": 10, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "sum by (type) (rate(elliot_errors_total[5m]))", "legendFormat": "{{type}}"}
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "HTTP Error Rate",
+      "gridPos": {"h": 10, "w": 12, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "sum(rate(elliot_api_requests_total{status=~\\"4..|5..\\"}[5m])) / sum(rate(elliot_api_requests_total[5m]))", "legendFormat": "err%"}
+      ]
+    }
+  ],
+  "time": {"from": "now-6h", "to": "now"},
+  "schemaVersion": 38, "version": 1
+}
+

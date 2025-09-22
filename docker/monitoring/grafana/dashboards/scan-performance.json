@@ -1,0 +1,36 @@
+{
+  "title": "Elliot - Scan Performance",
+  "uid": "elliot-scan-perf",
+  "tags": ["elliot", "scan"],
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Scan Duration (P50/P95)",
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "histogram_quantile(0.50, sum(rate(elliot_scan_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p50"},
+        {"expr": "histogram_quantile(0.95, sum(rate(elliot_scan_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p95"}
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Scans Success vs Failed",
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "sum(rate(elliot_scan_total{status=\"success\"}[5m]))", "legendFormat": "success/s"},
+        {"expr": "sum(rate(elliot_scan_total{status=\"failed\"}[5m]))", "legendFormat": "failed/s"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Failed Scan %",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 9},
+      "targets": [
+        {"expr": "100 * sum(rate(elliot_scan_total{status=\"failed\"}[10m])) / sum(rate(elliot_scan_total[10m]))"}
+      ]
+    }
+  ],
+  "time": {"from": "now-6h", "to": "now"},
+  "schemaVersion": 38, "version": 1
+}
+

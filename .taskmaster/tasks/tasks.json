@@ -1,0 +1,286 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Initialize Next.js Frontend Project",
+        "description": "Set up the Next.js 14+ project with TypeScript, Tailwind CSS, and shadcn/ui for modern UI components",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "details": "Use 'npx create-next-app@latest --typescript --tailwind --app' for app router. Install shadcn/ui (npx shadcn-ui@latest init) for consistent UI components. Set up ESLint, Prettier, and husky for code quality. Configure next.config.js for security headers and environment variables. Use Next.js 14.2+ with React 18.3+ for latest features including server components and improved performance.",
+        "testStrategy": "Verify successful build with 'npm run build', ensure TypeScript compilation passes, validate ESLint configuration, and confirm development server runs on localhost:3000",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "Configure Clerk Authentication",
+        "description": "Integrate Clerk for user authentication with social login support and session management",
+        "status": "done",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "Install @clerk/nextjs@5.x and configure with middleware.ts for protected routes. Set up environment variables (NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY). Implement ClerkProvider in app/layout.tsx, add SignIn/SignUp components with customized UI matching the design. Configure webhook endpoint for user events. Enable social providers (Google, GitHub) in Clerk dashboard. Implement rate limiting per user ID.",
+        "testStrategy": "Test login flow with email/password and social providers, verify JWT token generation, test protected route access, validate session persistence across page reloads",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "Initialize Golang Backend Service",
+        "description": "Create Go 1.22+ backend with Fiber v3 framework for high-performance HTTP handling and API development",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "details": "Initialize with 'go mod init github.com/MailShieldAI/eliot-backend'. Use Fiber v3 (github.com/gofiber/fiber/v3) for performance. Set up project structure: cmd/api/main.go, internal/handlers/, internal/models/, internal/services/. Add middleware for CORS, rate limiting (github.com/gofiber/fiber/v3/middleware/limiter), and request logging. Use github.com/joho/godotenv for env vars. Implement graceful shutdown and health check endpoint.",
+        "testStrategy": "Unit tests for all handlers using httptest, integration tests for API endpoints, benchmark tests for performance validation, verify CORS headers and rate limiting behavior",
+        "subtasks": []
+      },
+      {
+        "id": 4,
+        "title": "Create Kali Linux Docker Container",
+        "description": "Build custom Kali Linux Docker image with penetration testing tools and Codex CLI integration",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "details": "Create Dockerfile based on kalilinux/kali-rolling:latest. Install essential tools: nmap, nikto, dnsutils, amass, sublist3r, wpscan, sqlmap, dirb, gobuster, masscan. Add Node.js 20+ and install Codex CLI globally. Configure non-root user 'pentester' with sudo access. Set resource limits (CPU: 2 cores, Memory: 4GB) and security options (--cap-drop ALL --cap-add NET_RAW). Mount volume for scan results. Use multi-stage build to minimize image size.",
+        "testStrategy": "Build image and verify all tools are installed with correct versions, test container resource limits, verify Codex CLI can execute commands, test network isolation and security restrictions",
+        "subtasks": []
+      },
+      {
+        "id": 5,
+        "title": "Implement Docker Orchestration Service",
+        "description": "Create Go service to manage Docker containers lifecycle for isolated scanning environments",
+        "status": "done",
+        "dependencies": [
+          3,
+          4
+        ],
+        "priority": "high",
+        "details": "Use Docker SDK for Go (github.com/docker/docker/client v24.x). Implement container pool management for performance. Create service with methods: CreateScanContainer(), ExecuteCommand(), GetLogs(), DestroyContainer(). Add timeout handling (default 5 min, max 10 min). Implement container health checks and automatic cleanup. Use context for cancellation. Add metrics for container usage.",
+        "testStrategy": "Test container creation/destruction cycle, verify command execution isolation, test timeout enforcement, validate resource cleanup after scan completion",
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "Design API Contract and Models",
+        "description": "Define RESTful API endpoints, request/response models, and OpenAPI 3.0 documentation",
+        "status": "done",
+        "dependencies": [
+          3
+        ],
+        "priority": "medium",
+        "details": "Create OpenAPI 3.0 spec with Swagger. Define endpoints: POST /api/v1/scan (initiate), GET /api/v1/scan/{id}/status, GET /api/v1/scan/{id}/report. Use UUID for scan IDs. Define models: ScanRequest{domain, options}, ScanStatus{id, status, progress, startedAt}, ScanReport{vulnerabilities[], summary, recommendations[]}. Add request validation with github.com/go-playground/validator/v10. Version API from start.",
+        "testStrategy": "Validate OpenAPI spec with swagger-cli, test request validation rules, verify JSON marshaling/unmarshaling, test API versioning headers",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Implement Scan Queue System",
+        "description": "Build Redis-based job queue for managing concurrent scan requests with priority handling",
+        "status": "done",
+        "dependencies": [
+          3,
+          6
+        ],
+        "priority": "medium",
+        "details": "Use Redis 7+ with github.com/redis/go-redis/v9 and asynq (github.com/hibiken/asynq) for robust job processing. Implement priority queue (user tiers in future). Set concurrent scan limit (initially 5). Add job retry logic (3 attempts). Store job status and progress. Implement dead letter queue for failed scans. Add metrics for queue depth and processing time.",
+        "testStrategy": "Test queue overflow handling, verify FIFO processing, test job retry mechanism, validate concurrent scan limits, test Redis connection resilience",
+        "subtasks": []
+      },
+      {
+        "id": 8,
+        "title": "Create AI Agent Integration Service",
+        "description": "Develop service to interface with OpenAI GPT-4/5 via Codex CLI for intelligent scan orchestration",
+        "status": "done",
+        "dependencies": [
+          4,
+          5
+        ],
+        "priority": "high",
+        "details": "Use OpenAI Go SDK (github.com/sashabaranov/go-openai) for API calls. Implement prompt engineering with template system for consistent agent behavior. Create AgentService with methods: InitializeScan(), AnalyzeOutput(), DetermineNextAction(), GenerateReport(). Use GPT-4-turbo initially (gpt-4-0125-preview) with 128k context. Implement token usage tracking and cost estimation. Add fallback to GPT-3.5 if errors occur.",
+        "testStrategy": "Test prompt injection prevention, verify token limit handling, test graceful degradation to GPT-3.5, validate report generation quality with sample outputs",
+        "subtasks": []
+      },
+      {
+        "id": 9,
+        "title": "Develop Subdomain Enumeration Module",
+        "description": "Create comprehensive subdomain discovery service using multiple tools and techniques",
+        "status": "done",
+        "dependencies": [
+          5,
+          8
+        ],
+        "priority": "medium",
+        "details": "Implement parallel subdomain enumeration using amass, sublist3r, and custom DNS brute-force. Use goroutines for concurrent execution. Aggregate and deduplicate results. Query certificate transparency logs via crt.sh API. Implement DNS resolution validation. Store results in structured format. Add progress tracking for long-running scans. Respect rate limits for third-party APIs.",
+        "testStrategy": "Test with known domains having multiple subdomains, verify deduplication logic, test timeout handling for slow DNS servers, validate output format consistency",
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "Build Port Scanning Module",
+        "description": "Implement intelligent port scanning with service detection using nmap and custom logic",
+        "status": "done",
+        "dependencies": [
+          5,
+          8
+        ],
+        "priority": "medium",
+        "details": "Use nmap with service version detection (-sV) and OS fingerprinting. Implement smart port selection: top 1000 for basic scan, full range for thorough scan. Parse nmap XML output using github.com/tomsteele/go-nmap. Add masscan integration for large IP ranges. Implement scan timing profiles (T3 default, T4 for fast). Store service banners and versions. Handle firewall detection.",
+        "testStrategy": "Test against local services with known ports, verify service detection accuracy, test scan timing profiles, validate XML parsing for various nmap outputs",
+        "subtasks": []
+      },
+      {
+        "id": 11,
+        "title": "Implement Web Vulnerability Scanner",
+        "description": "Create web application vulnerability detection using multiple scanners and custom checks",
+        "status": "done",
+        "dependencies": [
+          5,
+          8,
+          10
+        ],
+        "priority": "medium",
+        "details": "Integrate nikto for general web vulnerabilities, dirb for directory brute-forcing, and sqlmap for SQL injection. Add custom checks for: security headers (CSP, HSTS), SSL/TLS configuration, exposed files (.git, .env). Use concurrent scanning with result aggregation. Implement JavaScript parsing for API endpoint discovery. Add CMS detection (WordPress, Drupal) to trigger specific scanners.",
+        "testStrategy": "Test against OWASP WebGoat, verify false positive filtering, test scanner timeout handling, validate vulnerability severity classification",
+        "subtasks": []
+      },
+      {
+        "id": 12,
+        "title": "Design Security Report Generator",
+        "description": "Build intelligent report generation system with AI-enhanced analysis and recommendations",
+        "status": "done",
+        "dependencies": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "priority": "medium",
+        "details": "Create Report structure with sections: Executive Summary, Technical Details, Vulnerability List (CVSS scored), Remediation Steps. Use Go templates for flexible formatting. Implement severity scoring: Critical/High/Medium/Low/Info based on CVSS 3.1. Add vulnerability grouping by category (injection, authentication, etc.). Generate both JSON API response and human-readable format. Include evidence/proof-of-concept where applicable.",
+        "testStrategy": "Test report generation with various scan results, verify CVSS scoring accuracy, test report readability scoring, validate JSON schema compliance",
+        "subtasks": []
+      },
+      {
+        "id": 13,
+        "title": "Create Frontend Scan Interface",
+        "description": "Build intuitive one-page scan interface with real-time updates and progressive enhancement",
+        "status": "done",
+        "dependencies": [
+          1,
+          2,
+          6
+        ],
+        "priority": "high",
+        "details": "Use React Server Components for initial render, client components for interactivity. Implement with shadcn/ui components: Input for domain, Button for scan initiation, Progress with steps, Alert for errors. Add form validation with react-hook-form and zod. Use SWR or TanStack Query for API polling. Implement WebSocket connection for real-time updates (using Pusher or custom Socket.IO). Add loading skeletons and error boundaries.",
+        "testStrategy": "Test form validation edge cases, verify real-time update functionality, test error state handling, validate accessibility with axe-core",
+        "subtasks": []
+      },
+      {
+        "id": 14,
+        "title": "Implement Scan Results Display",
+        "description": "Create comprehensive results visualization with interactive elements and clear security insights",
+        "status": "done",
+        "dependencies": [
+          13,
+          12
+        ],
+        "priority": "medium",
+        "details": "Design results UI with sections matching report structure. Use Accordion for collapsible vulnerability details. Implement severity badges with color coding. Add Chart.js or Recharts for vulnerability statistics. Create Table component for technical details with sorting/filtering. Add 'Export PDF' using jsPDF and 'Copy to Clipboard' for sharing. Implement syntax highlighting for code snippets using Prism.js.",
+        "testStrategy": "Test with various report sizes, verify chart rendering with edge data, test PDF generation quality, validate responsive design on mobile devices",
+        "subtasks": []
+      },
+      {
+        "id": 15,
+        "title": "Build Rate Limiting and Anti-Abuse System",
+        "description": "Implement comprehensive rate limiting to prevent system abuse and ensure fair usage",
+        "status": "done",
+        "dependencies": [
+          2,
+          7
+        ],
+        "priority": "high",
+        "details": "Use Redis for distributed rate limiting across API instances. Implement multiple tiers: 5 scans/hour for free users (MVP), by user ID from Clerk. Add IP-based fallback limiting. Implement exponential backoff for repeated violations. Create allowlist for internal testing. Add Cloudflare integration for DDoS protection. Monitor for scanning of prohibited domains (government, critical infrastructure).",
+        "testStrategy": "Test rate limit enforcement accuracy, verify distributed limiting across multiple instances, test backoff calculations, validate error messages to users",
+        "subtasks": []
+      },
+      {
+        "id": 16,
+        "title": "Implement Scan Target Validation",
+        "description": "Create robust validation system to ensure ethical scanning and prevent misuse",
+        "status": "done",
+        "dependencies": [
+          6,
+          15
+        ],
+        "priority": "high",
+        "details": "Validate domain ownership via DNS TXT record option (future). Implement blocklist for sensitive domains (use public suffix list + custom). Add WHOIS lookup to gather domain info. Verify target is publicly accessible (not internal IP). Check against threat intelligence feeds for known malicious domains. Implement domain normalization (remove protocol, paths). Add support for IPv6 addresses.",
+        "testStrategy": "Test with various domain formats, verify blocklist effectiveness, test false positive rate for legitimate domains, validate IPv6 handling",
+        "subtasks": []
+      },
+      {
+        "id": 17,
+        "title": "Create Monitoring and Observability Stack",
+        "description": "Implement comprehensive monitoring for system health, performance, and security events",
+        "status": "in-progress",
+        "dependencies": [
+          3,
+          4,
+          7
+        ],
+        "priority": "medium",
+        "details": "Use Prometheus for metrics collection with custom metrics for scan duration, queue depth, container usage. Add Grafana dashboards for visualization. Implement structured logging with zerolog or zap. Send logs to Loki or Elasticsearch. Add Sentry for error tracking. Create alerts for: high queue depth, failed scans, abnormal scan patterns. Export OpenTelemetry traces for distributed tracing.",
+        "testStrategy": "Test metric accuracy under load, verify alert thresholds, test log aggregation pipeline, validate trace context propagation",
+        "subtasks": []
+      },
+      {
+        "id": 18,
+        "title": "Implement Security Hardening",
+        "description": "Apply security best practices across all system components to protect infrastructure and user data",
+        "status": "done",
+        "dependencies": [
+          1,
+          3,
+          4
+        ],
+        "priority": "high",
+        "details": "Enable HTTPS only with HSTS headers. Implement CSP headers to prevent XSS. Add request signing between services using HMAC. Encrypt sensitive data at rest (scan results) using AES-256. Implement secrets management with HashiCorp Vault or AWS Secrets Manager. Regular dependency scanning with Snyk or Dependabot. Add container image scanning in CI/CD. Implement least-privilege IAM policies.",
+        "testStrategy": "Run OWASP ZAP against application, verify encryption implementation, test secret rotation procedures, validate security headers with securityheaders.com",
+        "subtasks": []
+      },
+      {
+        "id": 19,
+        "title": "Build CI/CD Pipeline",
+        "description": "Create automated build, test, and deployment pipeline using GitHub Actions or GitLab CI",
+        "status": "pending",
+        "dependencies": [
+          1,
+          3,
+          4
+        ],
+        "priority": "medium",
+        "details": "Set up multi-stage pipeline: lint (ESLint, golangci-lint), test (Jest, Go tests), build (Next.js, Go binaries, Docker images), security scan (Trivy, Snyk), deploy (staging first). Use semantic versioning with semantic-release. Implement blue-green deployment strategy. Add smoke tests post-deployment. Use BuildKit for efficient Docker builds. Store artifacts in registry (ECR, GCR, or Docker Hub).",
+        "testStrategy": "Test pipeline with intentional failures, verify rollback procedures, test artifact versioning, validate deployment to staging environment",
+        "subtasks": []
+      },
+      {
+        "id": 20,
+        "title": "Deploy to Production Infrastructure",
+        "description": "Deploy application to scalable cloud infrastructure with high availability and performance",
+        "status": "pending",
+        "dependencies": [
+          19
+        ],
+        "priority": "medium",
+        "details": "Use Kubernetes (EKS, GKE, or AKS) for container orchestration. Deploy with Helm charts for standardization. Set up Ingress with cert-manager for automatic SSL. Configure HPA for auto-scaling based on CPU/memory. Use CloudFront or Cloudflare CDN for frontend assets. Set up RDS or Cloud SQL for future persistent data. Implement backup strategy for Redis. Use managed services where possible to reduce operational overhead.",
+        "testStrategy": "Perform load testing with k6 or Locust, test auto-scaling triggers, verify disaster recovery procedures, validate CDN cache hit rates",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2025-09-05T04:01:02.953Z",
+      "updated": "2025-09-05T06:08:17.613Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

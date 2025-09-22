@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  kali:
+    container_name: kali-pt
+    build:
+      context: ./docker/kali
+      dockerfile: Dockerfile
+      args:
+        # Change if your Codex CLI package name differs
+        CODEX_CLI_PKG: codex-cli
+    image: mailshieldai/kali-pt:latest
+    user: "pentester"
+    working_dir: /home/pentester/scans
+    stdin_open: true
+    tty: true
+    command: bash
+    # Persist scan artifacts on host for analysis and CI
+    volumes:
+      - ./scans:/home/pentester/scans
+      - ./reports:/home/pentester/reports
+      - ./wordlists:/home/pentester/wordlists
+    # Grant only the minimal caps required for raw socket scans
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    # Uncomment on Linux if you need high‑speed raw scans (not supported on macOS/Windows Docker Desktop)
+    # network_mode: host
+
+    # Keep resources sane by default; adjust as needed
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2g
+        reservations:
+          cpus: '0.5'
+          memory: 512m
+

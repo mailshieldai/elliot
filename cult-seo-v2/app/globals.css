@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* CSS variables moved outside @layer base and converted to OKLCH */
+:root {
+  --new-bg: 0.12 0.02 220; /* base.black */
+  --new-bg-2: 0.2 0.02 220; /* base.900 */
+
+  --new-ui: 0.25 0.02 220; /* base.850 */
+  --new-ui-2: 0.3 0.02 220; /* base.800 */
+  --new-ui-3: 0.35 0.02 220; /* base.700 */
+
+  --new-tx: 0.85 0.05 60; /* base.50 */
+  --new-tx-2: 0.75 0.04 60; /* base.100 */
+  --new-tx-3: 0.65 0.03 60; /* base.150 */
+
+  --new-re: 0.6 0.25 0; /* red.DEFAULT */
+
+  --background: oklch(var(--new-bg));
+  --foreground: oklch(var(--new-tx));
+  --card: oklch(var(--new-bg));
+  --card-foreground: oklch(0.85 0.05 60); /* Lighter foreground for cards */
+  --popover: oklch(var(--new-bg));
+  --popover-foreground: oklch(var(--new-tx));
+
+  --primary: oklch(var(--new-tx));
+  --primary-foreground: oklch(var(--new-bg));
+  --secondary: oklch(var(--new-ui-2));
+  --secondary-foreground: oklch(var(--new-tx-2));
+  --muted: oklch(var(--new-bg-2));
+  --muted-foreground: oklch(var(--new-tx-3));
+  --accent: oklch(var(--new-ui));
+  --accent-foreground: oklch(var(--new-tx-2));
+  --destructive: oklch(var(--new-re));
+  --destructive-foreground: oklch(var(--new-bg));
+  --border: oklch(var(--new-ui-2));
+  --input: oklch(var(--new-ui-2));
+  --ring: oklch(var(--new-ui-3));
+  --radius: 0.5rem;
+  --link: oklch(0.7 0.2 220);
+  --link-hover: oklch(0.6 0.2 220);
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+  --button-bg: oklch(var(--new-ui));
+  --button-tx: oklch(var(--new-tx));
+}
+
+/* @theme directive for Tailwind v4 */
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Custom color palette */
+  --color-base-black: oklch(0.12 0.002 220);
+  --color-base-975: oklch(0.15 0.002 220);
+  --color-base-950: oklch(0.18 0.002 220);
+  --color-base-900: oklch(0.22 0.002 220);
+  --color-base-850: oklch(0.26 0.002 220);
+  --color-base-800: oklch(0.3 0.002 220);
+  --color-base-700: oklch(0.38 0.002 220);
+  --color-base-600: oklch(0.46 0.002 220);
+  --color-base-500: oklch(0.54 0.002 220);
+  --color-base-300: oklch(0.7 0.002 220);
+  --color-base-200: oklch(0.78 0.002 220);
+  --color-base-150: oklch(0.86 0.002 220);
+  --color-base-100: oklch(0.94 0.002 220);
+  --color-base-50: oklch(0.97 0.002 220);
+  --color-base-25: oklch(0.99 0.002 220);
+  --color-base-paper: oklch(1 0 0);
+
+  --color-red: oklch(0.6 0.25 0);
+  --color-red-light: oklch(0.7 0.2 0);
+  --color-orange: oklch(0.65 0.2 30);
+  --color-orange-light: oklch(0.75 0.15 30);
+  --color-yellow: oklch(0.85 0.15 90);
+  --color-yellow-light: oklch(0.9 0.1 90);
+  --color-green: oklch(0.7 0.2 140);
+  --color-green-light: oklch(0.8 0.15 140);
+  --color-cyan: oklch(0.7 0.15 200);
+  --color-cyan-light: oklch(0.8 0.1 200);
+  --color-blue: oklch(0.6 0.2 250);
+  --color-blue-light: oklch(0.7 0.15 250);
+  --color-purple: oklch(0.65 0.25 300);
+  --color-purple-light: oklch(0.75 0.2 300);
+  --color-magenta: oklch(0.65 0.25 320);
+  --color-magenta-light: oklch(0.75 0.2 320);
+  --color-teal: oklch(0.7 0.2 180);
+  --color-teal-light: oklch(0.8 0.15 180);
+  --color-pink: oklch(0.7 0.2 340);
+  --color-pink-light: oklch(0.8 0.15 340);
+  --color-indigo: oklch(0.6 0.2 270);
+  --color-indigo-light: oklch(0.7 0.15 270);
+  --color-lime: oklch(0.8 0.2 120);
+  --color-lime-light: oklch(0.9 0.15 120);
+  --color-fuchsia: oklch(0.7 0.3 310);
+  --color-fuchsia-light: oklch(0.8 0.25 310);
+
+  /* Border radius */
+  --radius: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Container */
+  --container-center: true;
+  --container-padding: 2rem;
+  --container-screen-2xl: 1400px;
+
+  /* Animations */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-gauge-fadeIn: gauge_fadeIn 1s ease forwards;
+  --animate-gauge-fill: gauge_fill 1s ease forwards;
+
+  /* Shadows (OKLCH) */
+  --shadow-glow: 0 0 4px oklch(0 0 0 / 0.1);
+  --shadow-inner-shadow: 0px 1px 0px 0px oklch(0 0 0 / 0.02) inset,
+    0px 0px 0px 1px oklch(0 0 0 / 0.02) inset,
+    0px 0px 0px 1px oklch(1 0 0 / 0.25);
+  --shadow-elevation-light: 0px 1px 1px 0px oklch(0 0 0 / 0.05),
+    0px 1px 1px 0px oklch(0.98 0.01 60 / 0.5) inset,
+    0px 0px 0px 1px oklch(1 0 0 / 0.1) inset,
+    0px 0px 1px 0px oklch(0.2 0.01 60 / 0.5);
+  --shadow-elevation-dark: 0px 10px 20px oklch(0 0 0 / 0.6),
+    0px 6px 12px oklch(0 0 0 / 0.5), 0px 3px 6px oklch(0 0 0 / 0.4),
+    0px 1px 3px oklch(0 0 0 / 0.3), 0px 1px 2px oklch(1 0 0 / 0.06) inset,
+    0px 0px 0px 1px oklch(1 0 0 / 0.04) inset,
+    0px -2px 6px oklch(0 0 0 / 0.25) inset, 0px 1px 1px oklch(1 0 0 / 0.02),
+    1px 1px 2px oklch(1 0 0 / 0.01);
+  --shadow-elevation-dark-two: 0px 8px 16px oklch(0 0 0 / 0.5),
+    0px 4px 8px oklch(0 0 0 / 0.4), 0px 2px 4px oklch(0 0 0 / 0.3),
+    0px 1px 2px oklch(1 0 0 / 0.05) inset,
+    0px 0px 0px 1px oklch(1 0 0 / 0.03) inset,
+    0px -2px 4px oklch(0 0 0 / 0.2) inset, 0px 1px 1px oklch(1 0 0 / 0.01);
+
+  /* Input shadow styles */
+  --shadow-input-shadow: 0px 1px 0px -1px var(--tw-shadow-color),
+    0px 1px 1px -1px var(--tw-shadow-color),
+    0px 1px 2px -1px var(--tw-shadow-color),
+    0px 2px 4px -2px var(--tw-shadow-color),
+    0px 3px 6px -3px var(--tw-shadow-color);
+  --shadow-input-shadow-colored: 0px 1px 0px -1px var(--tw-shadow-color),
+    0px 1px 1px -1px var(--tw-shadow-color),
+    0px 1px 2px -1px var(--tw-shadow-color),
+    0px 2px 4px -2px var(--tw-shadow-color),
+    0px 3px 6px -3px var(--tw-shadow-color);
+  --shadow-input-shadow-glow: inset 0px 0px 0px 1px var(--tw-shadow-color),
+    inset 0px 1px 0px var(--tw-shadow-color);
+  --shadow-input-shadow-glow-colored: inset 0px 0px 0px 1px
+      var(--tw-shadow-color),
+    inset 0px 1px 0px var(--tw-shadow-color);
+}
+
+/* Keyframes for animations */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes gauge_fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gauge_fill {
+  from {
+    stroke-dashoffset: 332;
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.input-shadow {
+  --tw-shadow: 0px 1px 0px -1px var(--tw-shadow-color),
+    0px 1px 1px -1px var(--tw-shadow-color),
+    0px 1px 2px -1px var(--tw-shadow-color),
+    0px 2px 4px -2px var(--tw-shadow-color),
+    0px 3px 6px -3px var(--tw-shadow-color);
+  --tw-shadow-colored: 0px 1px 0px -1px var(--tw-shadow-color),
+    0px 1px 1px -1px var(--tw-shadow-color),
+    0px 1px 2px -1px var(--tw-shadow-color),
+    0px 2px 4px -2px var(--tw-shadow-color),
+    0px 3px 6px -3px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.input-shadow-glow::after {
+  --tw-shadow: inset 0px 0px 0px 1px var(--tw-shadow-color),
+    inset 0px 1px 0px var(--tw-shadow-color);
+  --tw-shadow-colored: inset 0px 0px 0px 1px var(--tw-shadow-color),
+    inset 0px 1px 0px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.border {
+  background-clip: padding-box;
+}
+
+/* --tw-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.05), 0px 1px 1px 0px #F2F0E5 inset, */
+/* .shadow-elevationLight {
+  --tw-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.05), 0px 1px 1px 0px #fff inset,
+    0px 0px 0px 1px hsla(0, 0%, 100%, 0.1) inset,
+    0px 0px 1px 0px rgba(0, 0, 0, 0.5);
+  --tw-shadow-colored: 0px 1px 1px 0px var(--tw-shadow-color),
+    inset 0px 1px 1px 0px var(--tw-shadow-color),
+    inset 0px 0px 0px 1px var(--tw-shadow-color),
+    0px 0px 1px 0px var(--tw-shadow-color);
+}
+
+.shadow-custom-inner,
+.shadow-elevationLight {
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+} */
+
+.shadow-elevationLight {
+  --tw-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.05),
+    0px 1px 1px 0px rgba(255, 252, 240, 0.5) inset,
+    /* using color 'paper' for inset light shadow */ 0px 0px 0px 1px
+      hsla(0, 0%, 100%, 0.1) inset,
+    0px 0px 1px 0px rgba(28, 27, 26, 0.5); /* using color '950' for slight dark outline */
+  --tw-shadow-colored: 0px 1px 1px 0px var(--tw-shadow-color),
+    inset 0px 1px 1px 0px var(--tw-shadow-color),
+    inset 0px 0px 0px 1px var(--tw-shadow-color),
+    0px 0px 1px 0px var(--tw-shadow-color);
+}
+
+.shadow-inner-shadow {
+  --tw-shadow: 0px 1px 0px 0px hsla(0, 0%, 100%, 0.02) inset,
+    0px 0px 0px 1px hsla(0, 0%, 100%, 0.02) inset,
+    0px 0px 0px 1px rgba(0, 0, 0, 0.25);
+  --tw-shadow-colored: inset 0px 1px 0px 0px var(--tw-shadow-color),
+    inset 0px 0px 0px 1px var(--tw-shadow-color),
+    0px 0px 0px 1px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-custom-inner,
+.shadow-elevationLight {
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.after\:block:after {
+  content: var(--tw-content);
+  display: block;
+}
+
+.after\:h-\[7px\]:after {
+  content: var(--tw-content);
+  height: 7px;
+}
+
+.after\:w-\[7px\]:after {
+  content: var(--tw-content);
+  width: 7px;
+}
+
+.after\:rounded-full:after {
+  content: var(--tw-content);
+  border-radius: 9999px;
+}
+
+.after\:bg-\[\#00EAAF\]:after {
+  content: var(--tw-content);
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 234 175 / var(--tw-bg-opacity));
+}
+
+.after\:bg-\[\#FF7A00\]:after {
+  content: var(--tw-content);
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 122 0 / var(--tw-bg-opacity));
+}
+
+.after\:text-transparent:after {
+  content: var(--tw-content);
+  color: transparent;
+}
+
+.button-box {
+  /* background: linear-gradient(180deg, #f15bb5 0%, #f15bb5df 100%); */
+  box-shadow: 0px 0px 1px 1px rgba(255, 255, 255, 0.08) inset,
+    0px 1px 1.5px 0px rgba(0, 0, 0, 0.32), 0px 0px 0px 0.5px #4b5fb9;
+}
+
+.button-box span {
+  /* background: linear-gradient(180deg, #f15bb5 0%, #f15bb5df 100%); */
+  text-shadow: 0px 1px 1.5px rgba(0, 0, 0, 0.16);
+}
+
+/* .wrapper {
+  margin-top: 50px;
+}
+
+.container {
+  width: 100%;
+  height: 600px;
+}
+
+.item {
+  display: inline-block;
+  width: 250px;
+  opacity: 1;
+}
+
+.masonrygrid.horizontal .item {
+  width: auto;
+  height: 250px;
+} */

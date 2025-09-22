@@ -1,0 +1,5 @@
+# Keep build context minimal
+*
+!Dockerfile
+!README.md
+!run-codex-pt.sh

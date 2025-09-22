@@ -1,0 +1,180 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "theme": "opencode",
+  "model": "anthropic/claude-opus-4-1-20250805",
+  "small_model": "anthropic/claude-opus-4-1-20250805",
+  "autoupdate": true,
+  "mcp": {
+    "task-master-ai": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "--package=task-master-ai",
+        "task-master-ai"
+      ],
+      "enabled": true,
+      "environment": {
+        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}",
+        "PERPLEXITY_API_KEY": "${PERPLEXITY_API_KEY}",
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}",
+        "GOOGLE_API_KEY": "${GOOGLE_API_KEY}",
+        "XAI_API_KEY": "${XAI_API_KEY}",
+        "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}",
+        "MISTRAL_API_KEY": "${MISTRAL_API_KEY}",
+        "AZURE_OPENAI_API_KEY": "${AZURE_OPENAI_API_KEY}"
+      }
+    },
+    "deepwiki": {
+      "type": "remote",
+      "url": "https://mcp.deepwiki.com/sse",
+      "enabled": true
+    },
+    "memory": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "enabled": true,
+      "environment": {}
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "enabled": true,
+      "environment": {}
+    },
+    "context7": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "enabled": true,
+      "environment": {}
+    },
+    "codex": {
+      "type": "local",
+      "command": [
+        "codex",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "posthog": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "mcp-remote@latest",
+        "https://mcp.posthog.com/sse",
+        "--header",
+        "Authorization:Bearer phx_9BS6SHEfwMqC0DO9kvTfmslc5hHrJrVFtIlYnBL2y67dbNv"
+      ],
+      "enabled": true,
+      "environment": {
+        "POSTHOG_BASE_URL": "eu.posthog.com"
+      }
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "@playwright/mcp@latest"
+      ],
+      "enabled": true,
+      "environment": {}
+    }
+  },
+  "agent": {
+    "build": {
+      "description": "Default primary agent with full tool access for development work",
+      "mode": "primary",
+      "model": "anthropic/claude-opus-4-1-20250805",
+      "prompt": "{file:AGENTS.md}",
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "patch": true,
+        "todowrite": true,
+        "todoread": true,
+        "webfetch": true
+      }
+    },
+    "plan": {
+      "description": "Planning and analysis agent with restricted permissions",
+      "mode": "primary",
+      "model": "anthropic/claude-opus-4-1-20250805",
+      "permission": {
+        "edit": "ask",
+        "bash": "ask",
+        "webfetch": "ask"
+      },
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false,
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "todoread": true
+      }
+    },
+    "general": {
+      "description": "General-purpose agent for researching complex questions and multi-step tasks",
+      "mode": "subagent",
+      "model": "anthropic/claude-opus-4-1-20250805",
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "webfetch": true
+      }
+    },
+    "react": {
+      "description": "React Fullstack Architect (Next.js 15) agent using Vercel V0 1.5 Large; consults Opencode docs via Context7.",
+      "mode": "subagent",
+      "model": "v0/v0-1.5-md",
+      "prompt": "{file:react-fullstack-architect.md}\n\nUse Context7 to consult Opencode docs (library ID: /sst/opencode) when needed for configuration, models, and rules.",
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "patch": true,
+        "webfetch": true
+      }
+    }
+  },
+  "instructions": [
+    "CLAUDE.md",
+    ".taskmaster/CLAUDE.md",
+    ".claude/TM_COMMANDS_GUIDE.md",
+    ".serena/project.yml",
+    "react-fullstack-architect.md"
+  ],
+  "keybinds": {
+    "switch_agent": "Tab",
+    "session_child_cycle": "Ctrl+Right",
+    "session_child_cycle_reverse": "Ctrl+Left"
+  }
+}

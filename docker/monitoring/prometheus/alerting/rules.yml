@@ -1,0 +1,56 @@
+groups:
+  - name: elliot-alerts
+    interval: 30s
+    rules:
+      # Queue depth
+      - alert: HighQueueDepth
+        expr: elliot_queue_depth{priority="high"} + elliot_queue_depth{priority="medium"} + elliot_queue_depth{priority="low"} > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Queue depth high (>100)"
+          description: "Job queue depth is over 100 for more than 5 minutes."
+
+      # Failed scan rate > 10%
+      - alert: HighFailedScanRate
+        expr: |
+          (sum(rate(elliot_scan_total{status="failed"}[10m])) / sum(rate(elliot_scan_total[10m]))) > 0.10
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Failed scan rate above 10%"
+          description: "More than 10% of scans have been failing in the last 10 minutes."
+
+      # API error rate > 5%
+      - alert: HighAPIErrorRate
+        expr: |
+          (sum(rate(elliot_api_requests_total{status=~"5..|4.."}[5m])) / sum(rate(elliot_api_requests_total[5m]))) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API error rate above 5%"
+          description: "HTTP 4xx/5xx responses exceed 5% of total in the last 10 minutes."
+
+      # Container creation failures
+      - alert: ContainerCreationFailures
+        expr: increase(elliot_errors_total{type="docker_create_container_failed"}[10m]) > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Container creation failures detected"
+          description: "Errors occurred when creating Kali containers in the last 10 minutes."
+
+      # Long running scans (>10 minutes)
+      - alert: LongRunningScans
+        expr: histogram_quantile(0.95, sum(rate(elliot_scan_duration_seconds_bucket[10m])) by (le)) > 600
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "95th percentile scan duration > 10 minutes"
+          description: "Scan durations are elevated; investigate target configuration or resource limits."
+

@@ -1,0 +1,62 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "API RPS",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "sum(rate(elliot_api_requests_total[1m]))", "legendFormat": "rps"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "API Error %",
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0},
+      "targets": [
+        {"expr": "100 * sum(rate(elliot_api_requests_total{status=~\"4..|5..\"}[5m])) / sum(rate(elliot_api_requests_total[5m]))", "legendFormat": "err%"}
+      ]
+    },
+    {
+      "type": "gauge",
+      "title": "Active Containers",
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "elliot_orchestrator_active_containers"}
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Request Latency (P95)",
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 6},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum(rate(elliot_api_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p95"}
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Scan Throughput",
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 6},
+      "targets": [
+        {"expr": "sum(rate(elliot_scan_total[5m]))", "legendFormat": "scans/s"},
+        {"expr": "sum(rate(elliot_scan_total{status=\"failed\"}[5m]))", "legendFormat": "failed/s"}
+      ]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["elliot", "overview"],
+  "templating": {"list": []},
+  "time": {"from": "now-6h", "to": "now"},
+  "timezone": "",
+  "title": "Eliot - System Overview",
+  "uid": "elliot-overview",
+  "version": 1
+}
+

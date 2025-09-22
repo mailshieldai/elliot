@@ -1,0 +1,146 @@
+version: "3.9"
+
+name: elliotsec
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: elliotsec/backend:latest
+    env_file:
+      - ./backend/.env
+      - ./.env
+    environment:
+      - KALI_IMAGE=mailshieldai/kali-pt:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      - kali
+      - redis
+    volumes:
+      # Backend needs access to Docker Engine to orchestrate ephemeral Kali containers
+      - /var/run/docker.sock:/var/run/docker.sock
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  worker:
+    image: elliotsec/backend:latest
+    env_file:
+      - ./backend/.env
+      - ./.env
+    environment:
+      - KALI_IMAGE=mailshieldai/kali-pt:latest
+    depends_on:
+      - redis
+    entrypoint: ["/app/worker"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend/apps/web
+      dockerfile: Dockerfile
+    image: elliotsec/frontend:latest
+    env_file:
+      - ./frontend/.env
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  kali:
+    build:
+      context: ./backend/docker/kali
+      dockerfile: Dockerfile
+      args:
+        CODEX_CLI_PKG: codex-cli
+    image: mailshieldai/kali-pt:latest
+    container_name: kali-pt
+    user: "pentester"
+    working_dir: /home/pentester/scans
+    stdin_open: true
+    tty: true
+    command: bash
+    volumes:
+      - ./backend/scans:/home/pentester/scans
+      - ./backend/reports:/home/pentester/reports
+      - ./backend/wordlists:/home/pentester/wordlists
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2g
+        reservations:
+          cpus: '0.5'
+          memory: 512m
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  # --- Monitoring Stack ---
+  redis-exporter:
+    image: oliver006/redis_exporter:latest
+    environment:
+      - REDIS_ADDR=redis:6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    ports:
+      - "9121:9121"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./docker/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./docker/monitoring/prometheus/alerting:/etc/prometheus/alerting:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    ports:
+      - "9090:9090"
+    depends_on:
+      - backend
+      - worker
+      - redis-exporter
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./docker/monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./docker/monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./docker/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+networks:
+  default:
+    name: elliot-net
+
+volumes:
+  redis-data:

@@ -1,0 +1,28 @@
+{
+  "title": "Eliot - Queue Metrics",
+  "uid": "elliot-queue",
+  "tags": ["elliot", "queue"],
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Queue Depth by Priority",
+      "gridPos": {"h": 10, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "elliot_queue_depth{priority=\"high\"}", "legendFormat": "high"},
+        {"expr": "elliot_queue_depth{priority=\"medium\"}", "legendFormat": "medium"},
+        {"expr": "elliot_queue_depth{priority=\"low\"}", "legendFormat": "low"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Total Pending",
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "sum(elliot_queue_depth)"}
+      ]
+    }
+  ],
+  "time": {"from": "now-6h", "to": "now"},
+  "schemaVersion": 38, "version": 1
+}
+
